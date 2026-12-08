@@ -166,10 +166,44 @@ What skills should I use?
 
 ### Browse by category
 All skills are documented in this repository's role files. Navigate to your role guide:
-- [All 20 role guides →](../README.md#-quick-reference--navigate-by-role)
+- [All 20 role guides →](../README.md#role-based-documentation)
 
 ### Check what's installed
 ```bash
 ls ~/.agents/skills/          # macOS/Linux
 dir C:\Users\<you>\.agents\skills\  # Windows
 ```
+
+---
+
+## Using `/skill-catalog` & Universal Discovery
+
+For system-wide discovery across **10,798+ local canonical skills** (68 discovered roots) and **11,248+ on-demand remote skills**, use `/skill-catalog` or run the catalog CLI directly:
+
+```powershell
+# Resolve the best skill(s) for a task with workspace context and embedded SKILL.md
+node "C:\Users\sivak\.gemini\config\skills\skill-catalog\scripts\search.js" --resolve "<task>" --context "<stack>" --workspace "<project_dir>" --include-body --json
+
+# Directly load a specific skill's SKILL.md and companion scripts/references
+node "C:\Users\sivak\.gemini\config\skills\skill-catalog\scripts\search.js" --load "<skill-id-or-name>"
+
+# Search both local skills and the 11,248+ on-demand remote catalog
+node "C:\Users\sivak\.gemini\config\skills\skill-catalog\scripts\search.js" "<query>" --include-remote
+```
+
+- See the [Skill Catalog Guide](01-skill-catalog-guide.md) for the complete CLI reference, 7-tier source precedence, and Mode A / Mode B workflows.
+- Browse all 14 functional domains in the [Skills Index](skills-index/README.md).
+
+### Where to Download More Skills
+
+- **Antigravity Awesome Skills CLI**:
+  ```bash
+  npx antigravity-awesome-skills -- <antigravity|claude|cursor|gemini|codex|path>
+  ```
+- **Skills CLI / `skill-sets.md` Ecosystem (11,248+ on-demand skills)**:
+  ```bash
+  npx skills add <owner/repo> --skill <skill-name> -g -y
+  ```
+- **Antigravity Plugins**: Install official and partner plugins (`antigravity-plugins-official`, `antigravity-plugins-partners`) via the **Antigravity Plugins Manager**.
+
+For filtered installs, manual placement, and custom root registration, see [Where and How to Download Skills](01-skill-catalog-guide.md#where-and-how-to-download-skills).

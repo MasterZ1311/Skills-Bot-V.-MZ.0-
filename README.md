@@ -19,6 +19,15 @@
 
 **22,000+ Stars · 3,800+ Forks · Version 13.13.0**
 
+Beyond the core Antigravity Awesome Skills library, this workspace indexes the full **Universal Skill Catalog (v4.1.0)** available on the system:
+
+| Catalog Metric | Scale |
+|---|---|
+| **Unique Canonical Skills** | 10,798 deduplicated skills |
+| **Raw `SKILL.md` Files** | 16,306 files indexed |
+| **Discovered System Roots** | 68 local, plugin, and workspace roots |
+| **On-Demand Remote Skills** | 11,248+ installable skills via `.skill-sets-catalog` |
+
 Each skill is encapsulated in a self-contained `SKILL.md` instruction set that enables your AI assistant to perform domain-specific tasks with high accuracy and consistency.
 
 ---
@@ -66,7 +75,21 @@ npx antigravity-awesome-skills -- path ./my-skills
 > npx antigravity-awesome-skills --tags react,nextjs,typescript
 > ```
 
-### Step 3: Invoke Skills in AI Assistants
+### Step 3: Additional Skill Sources
+
+In addition to `npx antigravity-awesome-skills`, you can install and manage skills from the broader ecosystem:
+
+- **Skills CLI (`skill-sets.md` / `.skill-sets-catalog`)**: Install any of the 11,248+ on-demand ecosystem skills directly from remote repositories:
+  ```bash
+  npx skills add <owner/repo> --skill <skill-name> -g -y
+  ```
+- **Antigravity Plugins & Built-ins**: Install official and partner plugin bundles through the Antigravity Plugins Manager (`antigravity-plugins-official`, `antigravity-plugins-partners`).
+- **Manual / Workspace Installation**: Drop self-contained `SKILL.md` directories into `.agents/skills/` (project-scoped) or `~/.gemini/config/skills/` (global), then sync the local index by running `index_skills.js`:
+  ```bash
+  node index_skills.js
+  ```
+
+### Step 4: Invoke Skills in AI Assistants
 
 Reference skills directly in your prompt using `@skill-name`:
 
@@ -94,14 +117,32 @@ To optimize context usage, install targeted bundles tailored to specific enginee
 
 ---
 
+## Skill Catalog (`/skill-catalog`)
+
+The `/skill-catalog` workflow provides fast, context-safe discovery and loading across all 10,798 canonical skills (and 11,248+ remote catalog entries) without flooding your assistant's context window.
+
+| Flag | Purpose |
+|---|---|
+| `--resolve` | Search and rank canonical skills matching a task, domain, or keyword |
+| `--load` | Load the full `SKILL.md` instruction set for a resolved skill into context |
+| `--include-remote` | Extend queries to include the 11,248+ on-demand skills in `.skill-sets-catalog` |
+| `--stats` | Display catalog totals (10,798 canonical skills, 16,306 raw files, 68 roots) |
+| `--roots` | List all 68 discovered system roots and their precedence |
+
+For detailed usage examples and download workflows, see the [Skill Catalog & Download Guide](docs/01-skill-catalog-guide.md) and browse the [Complete Skills Directory](docs/skills-index/README.md).
+
+---
+
 ## Repository Structure
 
 ```
 Skills Bot/
 ├── README.md                          # Main repository documentation
 └── docs/
-    ├── 00-how-to-invoke-skills.md    # Skill invocation reference
+    ├── 00-how-to-invoke-skills.md     # Skill invocation reference
+    ├── 01-skill-catalog-guide.md      # Skill catalog & download guide
     ├── roles/                         # Role-specific guide documents (01-20)
+    ├── skills-index/                  # Complete skills directory (README.md + 14 category index files)
     └── workflows/                     # End-to-end operational workflows (wf-01 to wf-07)
 ```
 
